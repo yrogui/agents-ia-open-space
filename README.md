@@ -14,12 +14,12 @@ Douze agents IA, répartis en six pôles. Chacun a un rôle précis et un créne
 
 | Pôle | Agents | En pratique en relation client |
 |---|---|---|
-| Veille | Veille IA, Veille CX | Benchmark, veille outils et fournisseurs |
-| Développement | Opportunités, Préparation RDV, Réseau | Détection de signaux, brief avant appel, qualification de leads |
-| Administration | Règlements, Échéances, Clôture | Contrôle de cohérence avant traitement, échéances contractuelles, reporting hebdomadaire relu par un humain |
-| Exploitation | Surveillance technique | Supervision de plateforme et des flux |
-| Demandes entrantes | Qualification, Synthèse | Routage et qualification, résumé après appel, réponse assistée |
-| Pilotage | Coordination | Pilotage des priorités et de la performance |
+| Veille | Alexia (Veille IA), Lucia (Veille CX) | Benchmark, veille outils et fournisseurs |
+| Développement | Rania (Opportunités), Dalia (Préparation RDV), Talia (Réseau) | Détection de signaux, brief avant appel, qualification de leads |
+| Administration | Valeria (Règlements), Emilia (Échéances), Olympia (Clôture) | Contrôle de cohérence avant traitement, échéances contractuelles, reporting hebdomadaire relu par un humain |
+| Exploitation | Cecilia (Surveillance technique) | Supervision de plateforme et des flux |
+| Demandes entrantes | Tria (Qualification), Samia (Synthèse) | Routage et qualification, résumé après appel, réponse assistée |
+| Pilotage | Victoria (Coordination) | Pilotage des priorités et de la performance |
 
 ## Le principe
 
@@ -29,7 +29,7 @@ planification  →  agent IA  →  accès minimaux  →  proposition  →  valid
 
 ## Les garde-fous
 
-- **Lecture d'abord** : la plupart des agents lisent et préparent ; aucun ne paie, et aucun ne supprime de contenu, hormis les purges prévues par les règles de conservation des données, elles-mêmes journalisées.
+- **Lecture d'abord** : la plupart des agents lisent et préparent ; aucun ne paie, et aucun ne supprime de contenu, hormis les suppressions prévues par les règles de conservation des données, elles-mêmes journalisées.
 - **Un humain valide, puis contrôle** : les agents proposent. Pendant l'essai, chaque proposition est validée à la main ; une fois un seuil de fiabilité atteint, l'application devient automatique et l'humain contrôle par échantillon.
 - **Liste fermée** : un agent de classement ne peut choisir qu'entre des catégories prévues à l'avance.
 - **Cas sensibles écartés avant l'IA** : ils restent traités à la main.

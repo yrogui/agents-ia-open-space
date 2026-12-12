@@ -3,9 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111317'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%231f9d55'/%3E%3C/svg%3E">
 <title>Organisation d'agents IA · démonstrateur</title>
 <meta name="description" content="Démonstrateur interactif en 3D d'une organisation d'agents IA supervisés par un humain, par expertiaX.">
 <meta name="robots" content="index,follow">
+<link rel="canonical" href="https://yrogui.github.io/agents-ia-open-space/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Une organisation d'agents IA, supervisée par un humain">
+<meta property="og:description" content="Démonstrateur 3D : douze agents IA en six pôles, chacun avec un rôle précis, sous supervision humaine. Par expertiaX, conseil en relation client.">
+<meta property="og:url" content="https://yrogui.github.io/agents-ia-open-space/">
+<meta property="og:image" content="https://yrogui.github.io/agents-ia-open-space/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Maquette 3D d'un open space de douze agents IA répartis en six pôles">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 @font-face{font-family:'Schibsted Grotesk';font-style:normal;font-weight:400;font-display:swap;src:url(vendor/fonts/schibsted-grotesk-latin-400-normal.woff2) format('woff2')}
 @font-face{font-family:'Schibsted Grotesk';font-style:normal;font-weight:500;font-display:swap;src:url(vendor/fonts/schibsted-grotesk-latin-500-normal.woff2) format('woff2')}
@@ -30,9 +42,10 @@ h1{font-weight:800;font-size:clamp(30px,4vw,44px);line-height:1.05;letter-spacin
 .dot.t{background:transparent;box-shadow:inset 0 0 0 2.5px var(--todo)}
 .dot.off{background:var(--mute)}
 .dot.w{box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 30%,transparent);animation:pulse 1.4s infinite}
-.grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,32%);gap:20px;align-items:start}
 .room{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--panel)}
-.stage{position:relative;height:clamp(460px,66vh,680px);background:radial-gradient(ellipse at 50% 35%,color-mix(in srgb,var(--stage) 50%,var(--panel)),var(--stage));touch-action:none;cursor:grab}
+.stage{position:relative;height:clamp(460px,66vh,680px);background:radial-gradient(ellipse at 50% 35%,color-mix(in srgb,var(--stage) 50%,var(--panel)),var(--stage));touch-action:pan-y;cursor:grab}
+.stage canvas{touch-action:pan-y!important}.stage.walking,.stage.walking canvas{touch-action:none!important}
 .stage:active{cursor:grabbing}
 .stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
 .labs{position:absolute;inset:0;pointer-events:none;overflow:hidden;display:none}
@@ -40,8 +53,10 @@ h1{font-weight:800;font-size:clamp(30px,4vw,44px);line-height:1.05;letter-spacin
 .lab,.sign{position:absolute;left:0;top:0;will-change:transform}
 .lab{display:flex;flex-direction:column;align-items:center;gap:4px}
 .tag{display:inline-flex;align-items:center;gap:6px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:2px 9px 2px 7px;font-size:13px;font-weight:700;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.tag .tf{display:none}.lab.sel .tag .tf,.walking .lab:not(.mini) .tag .tf{display:inline}
 .lab.sel{z-index:3000!important}
 .lab.sel .tag{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.lab.sm .tag{font-size:12px;padding:1px 8px 1px 6px}.lab.sm .bub{display:none!important}
 .lab.mini .tag{padding:3px;gap:0;font-size:0}
 .lab.mini .tag .dot{width:9px;height:9px}
 .bub{background:#157a42;color:#fff;font-size:13px;line-height:1.25;padding:5px 9px;border-radius:10px;max-width:180px;width:max-content;text-align:center;display:none}
@@ -81,7 +96,7 @@ input[type=range]{flex:1 1 200px;accent-color:var(--ok);height:44px}
 .side>.panel+.panel{margin-top:14px}
 .panel h4{margin:0 0 8px;font-size:17px;font-weight:800}
 .rooms{display:grid;gap:8px}
-.rg{display:grid;grid-template-columns:6.6em minmax(0,1fr);gap:6px 10px;align-items:center}
+.rg{display:grid;grid-template-columns:minmax(0,1fr);gap:6px 10px;align-items:center}
 .rh{appearance:none;font:inherit;font-size:14px;font-weight:700;color:var(--ink);background:none;border:0;padding:8px 0;min-height:36px;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
 .rh[aria-pressed=true]{color:var(--okt);text-decoration-color:currentColor}
 .crew{display:flex;flex-wrap:wrap;gap:6px}
@@ -89,10 +104,11 @@ input[type=range]{flex:1 1 200px;accent-color:var(--ok);height:44px}
 .chip.todo{background:var(--todobg);color:var(--todot)}
 .chip[aria-pressed=true]{border-color:currentColor;font-weight:800}
 .fh{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px}
+.fh .fn{font-weight:500;color:var(--mute)}
 .fh h3{margin:0;font-size:28px;font-weight:800;line-height:1.05;letter-spacing:-.02em}
 .badge{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--okbg);color:var(--okt);white-space:nowrap}
 .badge.t{background:var(--todobg);color:var(--todot)}
-dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:12px 0 0;font-size:15px}
+dl{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:6px 14px;margin:12px 0 0;font-size:15px}
 dt{color:var(--mute)}
 dd{margin:0}
 .steps{margin:10px 0 0;padding-left:20px;font-size:15px}
@@ -109,7 +125,8 @@ dd{margin:0}
 .intro{margin:10px 0 6px;font-size:15px;max-width:68ch}.intro a,.foot a{color:inherit;font-weight:700}
 .foot{margin-top:16px;font-size:13px;color:var(--mute)}
 @keyframes pulse{50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--ok) 0%,transparent)}}
-@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.side{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}.side>.panel+.panel{margin-top:0}}
+.maincol>.logp{margin-top:20px}
+@media(max-width:900px){.maincol{display:contents}.side{order:1}.maincol>.logp{order:2;margin-top:0}.grid{grid-template-columns:minmax(0,1fr)}.side{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}.side>.panel+.panel{margin-top:0}}
 @media(max-width:600px){.stage{height:min(400px,58vh)}.bub{max-width:130px}.hint .lg{display:none}.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));width:100%}.days button.b{min-width:0;padding:6px 0}.ov button.b{min-height:40px;font-size:14px}}
 @media(prefers-reduced-motion:reduce){.dot.w{animation:none}}
 </style>
@@ -126,6 +143,7 @@ dd{margin:0}
   <div class="counts" id="counts"></div>
 </header>
 <div class="grid">
+  <div class="maincol">
   <section class="room" aria-label="Espace de travail en 3D">
     <div class="stage" id="stage" tabindex="-1">
       <div class="load" id="load">Chargement de l'espace en 3D…</div>
@@ -145,14 +163,15 @@ dd{margin:0}
       <button class="b" id="now">Revenir au début</button>
     </div>
   </section>
+  <div class="panel logp"><h4 id="logT">Journal du jour</h4><ul class="log" id="log"></ul></div>
+  </div>
   <aside class="side">
-    <div class="panel"><h4>Les pièces</h4><div class="rooms" id="rooms"></div></div>
     <div class="panel" id="card"></div>
-    <div class="panel"><h4 id="logT">Journal du jour</h4><ul class="log" id="log"></ul></div>
+    <div class="panel"><h4>Les pièces</h4><div class="rooms" id="rooms"></div></div>
   </aside>
 </div>
 <div id="ann" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
-<p class="foot">Démonstration : journée type fictive, horaires et durées indicatifs. Vert : en service. Ambre : en préparation. Le « en pratique en relation client » de chaque fiche indique l'usage équivalent dans un centre de contact. © expertiaX, tous droits réservés · 3D : three.js (licence MIT).</p>
+<p class="foot">Démonstration : journée type fictive, horaires et durées indicatifs. Vert : en service. Ambre : en préparation. La ligne « Usage CX » de chaque fiche indique l'usage équivalent dans un centre de contact. © expertiaX, tous droits réservés · 3D : three.js (licence MIT).</p>
 </div>
 <script src="vendor/three.min.js"></script>
 <script src="vendor/OrbitControls.js"></script>
@@ -171,32 +190,32 @@ const ROOMS=[
 ];
 /* agents (k: ok = en service, todo = en préparation) */
 const A=[
- {id:'a1',n:'Veille IA',r:'Synthèse hebdomadaire des nouveautés IA utiles au métier',room:'veille',k:'ok',s:[{d:L,h:9,m:0}],env:'Accès web, aucune action d\'écriture',cx:'Veille outils et fournisseurs pour les équipes',task:'Je lis les sources de la semaine',hair:0x2b1d14,sk:0xf1c7a5,sh:0x3a6fd8,st:3},
- {id:'a2',n:'Veille CX',r:'Tendances de la relation client et des centres de contact',room:'veille',k:'ok',s:[{d:L,h:10,m:0}],env:'Accès web, aucune action d\'écriture',cx:'Benchmark et retours d\'expérience pour les décideurs',task:'Je compile la veille CX',hair:0x7a3b1d,sk:0xe9b48e,sh:0xe2574c,st:1},
- {id:'a3',n:'Opportunités',r:'Repère chaque matin les opportunités pertinentes',room:'business',k:'ok',s:[{d:W5,h:8,m:0}],env:'Lecture seule',cx:'Détection de signaux d\'achat',task:'Je trie les opportunités du jour',hair:0x0f0f12,sk:0xb97a55,sh:0xf0a020,st:4},
- {id:'a4',n:'Préparation RDV',r:'Prépare un brief avant chaque rendez-vous',room:'business',k:'ok',s:[{d:W5,h:18,m:0}],env:'Accès web, aucune action d\'écriture',cx:'Brief du conseiller avant un appel',task:'Je prépare les briefs de demain',hair:0x1a1a1a,sk:0xc68a62,sh:0x0f8b8d,st:2},
- {id:'a5',n:'Réseau',r:'Qualifie les contacts professionnels, avec validation humaine',room:'business',k:'todo',s:[],plan:'À définir',env:'Propose, un humain valide',cx:'Qualification de leads',stat:'En préparation',steps:[['Cadre de protection des données validé',1],['Mise en service progressive']],task:'Je qualifie les contacts',hair:0x5a2d0c,sk:0xe7b088,sh:0xc2185b,st:3},
- {id:'a6',n:'Règlements',r:'Rapproche documents et règlements',room:'finance',k:'ok',s:[{d:L,h:14,m:0}],env:'Lecture seule, aucune action de paiement',cx:'Contrôle de cohérence (factures, litiges) avant traitement',task:'Je rapproche les documents',hair:0x9b4a2c,sk:0xf0c4a0,sh:0x2a4a7a,st:0},
- {id:'a7',n:'Échéances',r:'Tient l\'échéancier administratif',room:'finance',k:'ok',s:[{d:L,h:11,m:0}],env:'Lecture seule',cx:'Suivi des échéances contractuelles (fournisseurs, licences)',task:'Je mets à jour les échéances',hair:0x4a2a18,sk:0xd9a07a,sh:0x7b57d6,st:4},
- {id:'a8',n:'Clôture',r:'Prépare chaque semaine les pièces pour l\'expert-comptable',room:'finance',k:'ok',s:[{d:[5],h:16,m:0}],env:'Lecture seule, aucune action de paiement',cx:'Préparation du reporting hebdomadaire, relu par un humain',task:'Je prépare la clôture de la semaine',hair:0x3d2314,sk:0xe2b08c,sh:0x16a085,st:3},
- {id:'a9',n:'Surveillance technique',r:'Surveille les automatisations et signale les incidents',room:'tech',k:'ok',s:[{d:D,h:7,m:0}],env:'Lecture seule, alerte un humain',cx:'Supervision de plateforme et des flux',task:'Je contrôle les automatisations',hair:0x222222,sk:0xa86b48,sh:0x5b4fa8,st:4},
- {id:'a10',n:'Qualification',r:'Classe les demandes entrantes dans une liste fermée de catégories',room:'messagerie',k:'ok',s:[...HR,{d:W5,h:19,m:45,w:'Bilan du jour'}],env:'Propose ; application automatique seulement au-delà d\'un seuil de fiabilité mesuré pendant l\'essai',cx:'Routage et qualification des contacts',note:'Pendant l\'essai, un humain valide chaque proposition ; une fois le seuil atteint, il contrôle par échantillon. Les cas sensibles sont écartés avant l\'IA et rien n\'est supprimé.',task:'Je propose une catégorie',hair:0x333333,sk:0xd6a27c,sh:0x607d8b,st:2},
- {id:'a11',n:'Synthèse',r:'Résumé priorisé des demandes et réponses proposées',room:'messagerie',k:'todo',s:[],plan:'Deux fois par jour',env:'Propose, un humain valide',cx:'Résumé après appel et réponse assistée',stat:'En préparation',steps:[['Résumé priorisé et réponses proposées'],['Aucune action sans validation']],task:'Je résume les demandes',hair:0x2a1a10,sk:0xc99068,sh:0xe67e22,st:0},
- {id:'a12',n:'Coordination',r:'Coordonne les agents et suit le plan d\'ensemble',room:'pilotage',k:'todo',s:[],plan:'À définir',env:'À définir',cx:'Pilotage des priorités et de la performance',stat:'En préparation',steps:[['Cadrer le rôle et les accès']],task:'Je suis le plan',hair:0x6b3a1f,sk:0xf3cdb0,sh:0x34495e,st:3}
+ {id:'a1',n:'Alexia',f:'Veille IA',r:'Synthèse hebdomadaire des nouveautés IA utiles au métier',room:'veille',k:'ok',s:[{d:L,h:9,m:0}],env:'Accès web, aucune action d\'écriture',cx:'Veille outils et fournisseurs pour les équipes',task:'Je lis les sources de la semaine',hair:0x2b1d14,sk:0xf1c7a5,sh:0x3a6fd8,st:3},
+ {id:'a2',n:'Lucia',f:'Veille CX',r:'Tendances de la relation client et des centres de contact',room:'veille',k:'ok',s:[{d:L,h:10,m:0}],env:'Accès web, aucune action d\'écriture',cx:'Benchmark et retours d\'expérience pour les décideurs',task:'Je compile la veille CX',hair:0x7a3b1d,sk:0xe9b48e,sh:0xe2574c,st:1},
+ {id:'a3',n:'Rania',f:'Opportunités',r:'Repère chaque matin les opportunités pertinentes',room:'business',k:'ok',s:[{d:W5,h:8,m:0}],env:'Lecture seule',cx:'Détection de signaux d\'achat',task:'Je trie les opportunités du jour',hair:0x0f0f12,sk:0xb97a55,sh:0xf0a020,st:4},
+ {id:'a4',n:'Dalia',f:'Préparation RDV',r:'Prépare un brief avant chaque rendez-vous',room:'business',k:'ok',s:[{d:W5,h:18,m:0}],env:'Accès web, aucune action d\'écriture',cx:'Brief du conseiller avant un appel',task:'Je prépare les briefs de demain',hair:0x1a1a1a,sk:0xc68a62,sh:0x0f8b8d,st:2},
+ {id:'a5',n:'Talia',f:'Réseau',r:'Qualifie les contacts professionnels, avec validation humaine',room:'business',k:'todo',s:[],plan:'À définir',env:'Propose, un humain valide',cx:'Qualification de leads',stat:'En préparation',steps:[['Cadre de protection des données validé',1],['Mise en service progressive']],task:'Je qualifie les contacts',hair:0x5a2d0c,sk:0xe7b088,sh:0xc2185b,st:3},
+ {id:'a6',n:'Valeria',f:'Règlements',r:'Rapproche documents et règlements',room:'finance',k:'ok',s:[{d:L,h:14,m:0}],env:'Lecture seule, aucune action de paiement',cx:'Contrôle de cohérence (factures, litiges) avant traitement',task:'Je rapproche les documents',hair:0x9b4a2c,sk:0xf0c4a0,sh:0x2a4a7a,st:0},
+ {id:'a7',n:'Emilia',f:'Échéances',r:'Tient l\'échéancier administratif',room:'finance',k:'ok',s:[{d:L,h:11,m:0}],env:'Lecture seule',cx:'Suivi des échéances contractuelles (fournisseurs, licences)',task:'Je mets à jour les échéances',hair:0x4a2a18,sk:0xd9a07a,sh:0x7b57d6,st:4},
+ {id:'a8',n:'Olympia',f:'Clôture',r:'Prépare chaque semaine les pièces pour l\'expert-comptable',room:'finance',k:'ok',s:[{d:[5],h:16,m:0}],env:'Lecture seule, aucune action de paiement',cx:'Préparation du reporting hebdomadaire, relu par un humain',task:'Je prépare la clôture de la semaine',hair:0x3d2314,sk:0xe2b08c,sh:0x16a085,st:3},
+ {id:'a9',n:'Cecilia',f:'Surveillance technique',r:'Surveille les automatisations et signale les incidents',room:'tech',k:'ok',s:[{d:D,h:7,m:0}],env:'Lecture seule, alerte un humain',cx:'Supervision de plateforme et des flux',task:'Je contrôle les automatisations',hair:0x222222,sk:0xa86b48,sh:0x5b4fa8,st:4},
+ {id:'a10',n:'Tria',f:'Qualification',r:'Classe les demandes entrantes dans une liste fermée de catégories',room:'messagerie',k:'ok',s:[...HR,{d:W5,h:19,m:45,w:'Bilan du jour'}],env:'Propose ; application automatique seulement au-delà d\'un seuil de fiabilité mesuré pendant l\'essai',cx:'Routage et qualification des contacts',note:'Pendant l\'essai, un humain valide chaque proposition ; une fois le seuil atteint, il contrôle par échantillon. Les cas sensibles sont écartés avant l\'IA et rien n\'est supprimé.',task:'Je propose une catégorie',hair:0x333333,sk:0xd6a27c,sh:0x607d8b,st:2},
+ {id:'a11',n:'Samia',f:'Synthèse',r:'Résumé priorisé des demandes et réponses proposées',room:'messagerie',k:'todo',s:[],plan:'Deux fois par jour',env:'Propose, un humain valide',cx:'Résumé après appel et réponse assistée',stat:'En préparation',steps:[['Résumé priorisé et réponses proposées'],['Aucune action sans validation']],task:'Je résume les demandes',hair:0x2a1a10,sk:0xc99068,sh:0xe67e22,st:0},
+ {id:'a12',n:'Victoria',f:'Coordination',r:'Coordonne les agents et suit le plan d\'ensemble',room:'pilotage',k:'todo',s:[],plan:'À définir',env:'À définir',cx:'Pilotage des priorités et de la performance',stat:'En préparation',steps:[['Cadrer le rôle et les accès']],task:'Je suis le plan',hair:0x6b3a1f,sk:0xf3cdb0,sh:0x34495e,st:3}
 ];
 const J=['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'],JL=['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'],JF=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
 const DUR=20,$=id=>document.getElementById(id),byId=id=>A.find(a=>a.id===id),room=id=>ROOMS.find(r=>r.id===id);
-const hm=(h,m)=>h+' h '+String(m).padStart(2,'0');
-const sched=a=>{if(!a.s.length)return'Prévu : '+a.plan;const o=a.s.filter(x=>!x.hourly).map(x=>(x.d.length===7?'Chaque jour':x.d.length===5?'Du lundi au vendredi':'Le '+JF[x.d[0]])+' à '+hm(x.h,x.m)+(x.w?' ('+x.w.toLowerCase()+')':''));return a.s.some(x=>x.hourly)?'Du lundi au vendredi, toutes les heures de 8 h 30 à 19 h 30, bilan à 19 h 45':o.join(', ')};
+const hm=(h,m)=>h+'\u00a0h\u00a0'+String(m).padStart(2,'0');
+const sched=a=>{if(!a.s.length)return'Prévu : '+a.plan;const o=a.s.filter(x=>!x.hourly).map(x=>(x.d.length===7?'Chaque jour':x.d.length===5?'Du lundi au vendredi':'Le '+JF[x.d[0]])+' à '+hm(x.h,x.m)+(x.w?' ('+x.w.toLowerCase()+')':''));return a.s.some(x=>x.hourly)?'Du lundi au vendredi, toutes les heures de 8\u00a0h\u00a030 à 19\u00a0h\u00a030, bilan à 19\u00a0h\u00a045':o.join(', ')};
 const start=()=>({d:1,m:10*60+5});
-let st=start(),sel='a10',cur=null,playing=false,timer=null,live=false;
+let started=false,st=start(),sel='a10',cur=null,playing=false,timer=null,live=false;
 const working=(a,d,m)=>a.s.find(x=>x.d.includes(d)&&m>=x.h*60+x.m&&m<x.h*60+x.m+(x.dur||DUR));
 const next=(a,d,m)=>{for(let k=0;k<8;k++){const dd=(d+k)%7;const c=a.s.filter(x=>x.d.includes(dd)).map(x=>x.h*60+x.m).sort((p,q)=>p-q).find(t=>k>0||t>m);if(c!==undefined)return(k===0?'aujourd\'hui':k===1?'demain':k===7?JF[dd]+' prochain':J[dd])+' à '+hm(Math.floor(c/60),c%60)}return null};
 const status=(a,d,m)=>{const w=working(a,d,m);if(w)return{w:true,t:(w.w||'Tâche planifiée')+' en cours'};if(a.k==='todo')return{w:false,t:a.stat};const nx=next(a,d,m);return{w:false,t:'Au repos'+(nx?' · prochain passage '+nx:'')}};
 
 $('days').innerHTML=JL.map((j,i)=>`<button class="b" data-d="${i}" aria-pressed="false" aria-label="${JF[i]}">${j}</button>`).join('');
-$('rooms').innerHTML=ROOMS.map(r=>`<div class="rg"><button class="rh" data-room="${r.id}" aria-pressed="false">${r.n}</button><div class="crew">${A.filter(a=>a.room===r.id).map(a=>`<button class="chip ${a.k}" data-id="${a.id}" aria-pressed="false"><span class="dot ${a.k==='ok'?'':'t'}"></span>${a.n}</button>`).join('')}</div></div>`).join('');
-$('labs').innerHTML=ROOMS.map(r=>`<div class="sign" id="s-${r.id}" style="background:${r.ac}">${r.n}</div>`).join('')+A.map(a=>`<div class="lab ${a.k}" id="l-${a.id}"><span class="bub" data-full="${a.task}">Au travail</span><span class="tag"><span class="dot ${a.k==='ok'?'':'t'}"></span>${a.n}</span></div>`).join('');
+$('rooms').innerHTML=ROOMS.map(r=>`<div class="rg"><button class="rh" data-room="${r.id}" aria-pressed="false">${r.n}</button><div class="crew">${A.filter(a=>a.room===r.id).map(a=>`<button class="chip ${a.k}" data-id="${a.id}" aria-pressed="false"><span class="dot ${a.k==='ok'?'':'t'}"></span>${a.n} · ${a.f}</button>`).join('')}</div></div>`).join('');
+$('labs').innerHTML=ROOMS.map(r=>`<div class="sign" id="s-${r.id}" style="background:${r.ac}">${r.n}</div>`).join('')+A.map(a=>`<div class="lab ${a.k}" id="l-${a.id}"><span class="bub" data-full="${a.task}">Au travail</span><span class="tag"><span class="dot ${a.k==='ok'?'':'t'}"></span>${a.n}<span class="tf">· ${a.f}</span></span></div>`).join('');
 
 /* ---------- 3D ---------- */
 const G={ok:false,agents:{},leds:[],bulbs:[],dirty:true};
@@ -329,7 +348,7 @@ const init3d=()=>{
  const ray=new THREE.Raycaster(),v=new THREE.Vector2(),tip=$('tip');let down=null;
  const hit=e=>{const r=R.domElement.getBoundingClientRect();v.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(v,G.walk?G.W:C);const hs=ray.intersectObjects(S.children,true);const a=hs.find(i=>i.object.userData.id);if(a&&G.walk&&hs.some(i=>i.distance<a.distance&&G.occ.includes(i.object)))return{};if(a)return{id:a.object.userData.id};const f=hs.find(i=>i.object.userData.room);return f?{room:f.object.userData.room}:{}};
  let lastMove=0;
- R.domElement.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||e.buttons)return;const n=performance.now();if(n-lastMove<60)return;lastMove=n;const h=hit(e);R.domElement.style.cursor=h.id||h.room?'pointer':'';if(!h.id){tip.style.display='none';return}const a=byId(h.id),s=status(a,st.d,st.m),r=stage.getBoundingClientRect();tip.innerHTML=`<b>${a.n}</b>${a.r} · ${room(a.room).n}<br>${sched(a)}<br><strong>${a.k==='ok'?'En service':'En préparation'}</strong> · ${s.t}`;tip.style.display='block';let x=e.clientX-r.left+14,y=e.clientY-r.top+14;if(x+250>r.width)x-=270;if(y+150>r.height)y-=170;tip.style.left=Math.max(6,x)+'px';tip.style.top=Math.max(6,y)+'px'});
+ R.domElement.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||e.buttons)return;const n=performance.now();if(n-lastMove<60)return;lastMove=n;const h=hit(e);R.domElement.style.cursor=h.id||h.room?'pointer':'';if(!h.id){tip.style.display='none';return}const a=byId(h.id),s=status(a,st.d,st.m),r=stage.getBoundingClientRect();tip.innerHTML=`<b>${a.n} · ${a.f}</b>${a.r} · ${room(a.room).n}<br>${sched(a)}<br><strong>${a.k==='ok'?'En service':'En préparation'}</strong> · ${s.t}`;tip.style.display='block';let x=e.clientX-r.left+14,y=e.clientY-r.top+14;if(x+250>r.width)x-=270;if(y+150>r.height)y-=170;tip.style.left=Math.max(6,x)+'px';tip.style.top=Math.max(6,y)+'px'});
  R.domElement.addEventListener('pointerleave',()=>{tip.style.display='none'});
  let lk=null;R.domElement.addEventListener('pointerdown',e=>{if(!G.walk)return;lk=[e.clientX,e.clientY,e.pointerId];try{R.domElement.setPointerCapture(e.pointerId)}catch(_){}if(e.pointerType!=='mouse')stage.classList.add('touch')});
  R.domElement.addEventListener('pointermove',e=>{if(!G.walk||!lk||lk[2]!==e.pointerId)return;G.P.yaw-=(e.clientX-lk[0])*.0045;G.P.pitch=Math.max(-1.1,Math.min(1.1,G.P.pitch-(e.clientY-lk[1])*.0045));lk[0]=e.clientX;lk[1]=e.clientY});
@@ -344,12 +363,13 @@ const init3d=()=>{
  joy.addEventListener('pointermove',e=>{if(e.pointerId===jid)jmove(e)});
  const jend=e=>{if(e.pointerId!==jid)return;jid=null;G.JV.x=G.JV.y=0;knob.style.transform=''};joy.addEventListener('pointerup',jend);joy.addEventListener('pointercancel',jend);joy.addEventListener('lostpointercapture',jend);
  R.domElement.addEventListener('pointerdown',e=>{down=e.isPrimary?[e.clientX,e.clientY]:null});
- R.domElement.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return;const h=hit(e);if(h.id){choose(h.id,true);if(e.pointerType!=='mouse')$('card').scrollIntoView({block:'nearest',behavior:'smooth'})}else if(h.room&&!G.walk)goRoom(h.room)});
+ R.domElement.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return;const h=hit(e);if(h.id){choose(h.id,true);$('card').scrollIntoView({block:'nearest',behavior:'smooth'})}else if(h.room&&!G.walk)goRoom(h.room)});
  const resize=()=>{const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.fov=w<600?40:34;C.updateProjectionMatrix();G.W.aspect=w/h;G.W.updateProjectionMatrix();G.dirty=true;if(!cur&&!G.fly&&!G.moved)C.position.set(...G.ovPos())};
  const ro=new ResizeObserver(resize);ro.observe(stage);resize();
  const tmp=new THREE.Vector3(),clk=new THREE.Clock(),signP={};let fr=0;R.shadowMap.needsUpdate=true;
  ROOMS.forEach(r=>{signP[r.id]=new THREE.Vector3((r.x0+r.x1)/2,r.z1<0?H+.15:1.85,r.z1<0?r.z0+.2:r.z0)});
- const place=(el,vec,w,h)=>{tmp.copy(vec).project(G.walk?G.W:C);if(tmp.z>1){el.style.display='none';return null}el.style.display='';el.style.transform=`translate(${(tmp.x*.5+.5)*w}px,${(-tmp.y*.5+.5)*h}px) translate(-50%,-100%)`;return tmp.z};
+ const place=(el,vec,w,h)=>{tmp.copy(vec).project(G.walk?G.W:C);if(tmp.z>1){el.style.display='none';return null}el.style.display='';el._x=(tmp.x*.5+.5)*w;el._y=(-tmp.y*.5+.5)*h;el.style.transform=`translate(${el._x}px,${el._y}px) translate(-50%,-100%)`;return tmp.z};
+ const declutter=()=>{const P=[],hit=(x,y,w,h)=>P.find(o=>Math.abs(o.x-x)<(o.w+w)/2+3&&y>o.y-o.h-1&&y-h<o.y+1);A.map(a=>$('l-'+a.id)).filter(e=>e.style.display!=='none'&&e._x!==undefined).sort((p,q)=>q.classList.contains('sel')-p.classList.contains('sel')||q._y-p._y).forEach(e=>{let w=e.offsetWidth,h=e.offsetHeight,y=e._y;const c=hit(e._x,y,w,h);if(c){const y2=c.y-c.h-3;if(e._y-y2<=h+8&&!hit(e._x,y2,w,h)){y=y2;e.style.transform=`translate(${e._x}px,${y}px) translate(-50%,-100%)`}else if(!e.classList.contains('sel')){e.classList.add('mini');w=e.offsetWidth;h=e.offsetHeight}}P.push({x:e._x,y,w,h})});ROOMS.forEach(r=>{const e=$('s-'+r.id);if(e.style.display==='none'||e._x===undefined)return;const w=e.offsetWidth,h=e.offsetHeight;let y=e._y;for(let k=0;k<4;k++){const c=hit(e._x,y,w,h);if(!c)break;y=c.y-c.h-3}if(y!==e._y)e.style.transform=`translate(${e._x}px,${y}px) translate(-50%,-100%)`;P.push({x:e._x,y,w,h})})};
  const loop=()=>{requestAnimationFrame(loop);fr++;const t=clk.getElapsedTime();
   if(G.fly){const f=G.fly,k=Math.min(1,(performance.now()-f.t0)/900),e=k<.5?2*k*k:1-((-2*k+2)**2)/2;C.position.lerpVectors(f.p0,f.p1,e);O.target.lerpVectors(f.q0,f.q1,e);if(k>=1){G.fly=null;G.dirty=true}}
   const now=performance.now(),dt=Math.min(.05,(now-(G.last||now))/1000);G.last=now;
@@ -364,8 +384,8 @@ const init3d=()=>{
    q.head.rotation.y=on?0:Math.sin(t*.4+q.g.position.z)*.25;
    q.scr.material.emissiveIntensity=on?.9+Math.sin(t*6)*.1:.08;q.back.material.emissiveIntensity=on?.55+Math.sin(t*6)*.08:0;
    q.ring.scale.setScalar(on?1+Math.sin(t*4)*.03:1);
-   const el=$('l-'+id),z=G.walk&&hidden(id,q.anchor,chk)?(el.style.display='none',null):place(el,q.anchor,w,h);if(z!==null){el.style.zIndex=1000+Math.round((1-z)*1500);el.classList.toggle('mini',far&&id!==sel)}}
-  ROOMS.forEach(r=>{const el=$('s-'+r.id);if(G.walk&&hidden('s'+r.id,signP[r.id],chk)){el.style.display='none'}else place(el,signP[r.id],w,h);el.classList.toggle('cur',cur===r.id)});
+   const el=$('l-'+id),z=G.walk&&hidden(id,q.anchor,chk)?(el.style.display='none',null):place(el,q.anchor,w,h);if(z!==null){el.style.zIndex=1000+Math.round((1-z)*1500);el.classList.toggle('mini',far&&w<480&&id!==sel);el.classList.toggle('sm',far)}}
+  ROOMS.forEach(r=>{const el=$('s-'+r.id);if(G.walk&&hidden('s'+r.id,signP[r.id],chk)){el.style.display='none'}else place(el,signP[r.id],w,h);el.classList.toggle('cur',cur===r.id)});if(!G.walk)declutter();
   G.rechk=0;
   if(fr%30===0)G.leds.forEach((l,i)=>{l.visible=Math.sin(t*3+i*1.3)>-.6});
   R.render(S,G.walk?G.W:C)};
@@ -396,12 +416,12 @@ const light3d=m=>{if(!G.ok)return;const h=m/60;let sky,hi,si,sc,bulb;
  G.handH.rotation.z=-((m/60)%12)/12*Math.PI*2;G.handM.rotation.z=-(m%60)/60*Math.PI*2};
 
 /* ---------- panneaux ---------- */
-const card=()=>{const a=byId(sel),s=status(a,st.d,st.m);$('card').innerHTML=`<div class="fh"><h3>${a.n}</h3><span class="badge ${a.k==='ok'?'':'t'}"><span class="dot ${a.k==='ok'?(s.w?'w':''):'t'}"></span>${a.k==='ok'?'En service':'En préparation'}</span></div>
-<dl><dt>Rôle</dt><dd>${a.r}</dd><dt>Pièce</dt><dd>${room(a.room).n}</dd><dt>Horaire</dt><dd>${sched(a)}</dd><dt>Accès</dt><dd>${a.env}</dd><dt>En pratique en relation client</dt><dd>${a.cx}</dd><dt>Statut</dt><dd>${s.t}</dd></dl>
+const card=()=>{const a=byId(sel),s=status(a,st.d,st.m);$('card').innerHTML=`<div class="fh"><h3>${a.n} <span class="fn">· ${a.f}</span></h3><span class="badge ${a.k==='ok'?'':'t'}"><span class="dot ${a.k==='ok'?(s.w?'w':''):'t'}"></span>${a.k==='ok'?'En service':'En préparation'}</span></div>
+<dl><dt>Rôle</dt><dd>${a.r}</dd><dt>Pièce</dt><dd>${room(a.room).n}</dd><dt>Horaire</dt><dd>${sched(a)}</dd><dt>Accès</dt><dd>${a.env}</dd><dt>Usage CX</dt><dd>${a.cx}</dd><dt>Statut</dt><dd>${s.t}</dd></dl>
 ${a.steps?`<ol class="steps">${a.steps.map(([x,ok])=>`<li class="${ok?'ok':''}">${x}</li>`).join('')}</ol>`:''}${a.note?`<p class="note">${a.note}</p>`:''}`};
-const log=()=>{const ev=[];A.forEach(a=>a.s.forEach(x=>{if(x.d.includes(st.d)&&!x.hourly)ev.push({t:x.h*60+x.m,a,x})}));if(st.d>0&&st.d<6)[600,900].forEach(t=>ev.push({t,p:1}));ev.sort((p,q)=>p.t-q.t);$('logT').textContent='Journal du '+JF[st.d];
+const log=()=>{const ev=[];A.forEach(a=>a.s.forEach(x=>{if(x.d.includes(st.d)&&!x.hourly)ev.push({t:x.h*60+x.m,a,x})}));ev.sort((p,q)=>p.t-q.t);$('logT').textContent='Journal du '+JF[st.d];
  const q=byId('a10'),tw=working(q,st.d,st.m),th=tw&&tw.hourly,qd=st.d>0&&st.d<6;
- $('log').innerHTML=(qd?`<li class="${th?'now':''}"><span class="h">Chaque h</span><span>${q.n} · demandes entrantes${th?' · en cours':''}</span></li>`:'')+ev.map(e=>{const H=`<span class="h">${hm(Math.floor(e.t/60),e.t%60).replace(' h ','h')}</span>`;if(e.p)return`<li class="pend">${H}<span>${byId('a11').n} · prévu, pas encore en service</span></li>`;const c=st.m>=e.t+DUR?'done':st.m>=e.t?'now':'';return`<li class="${c}">${H}<span>${e.a.n} · ${e.x.w||e.a.r}${c==='now'?' · en cours':c==='done'?' · terminé':''}</span></li>`}).join('')};
+ $('log').innerHTML=(qd?`<li class="${th?'now':''}"><span class="h">Chaque h</span><span>${q.n} · ${q.f}${th?' · en cours':''}</span></li><li class="pend"><span class="h">2 × / jour</span><span>${byId('a11').n} · ${byId('a11').f} · en préparation</span></li>`:'')+ev.map(e=>{const H=`<span class="h">${hm(Math.floor(e.t/60),e.t%60).replace('\u00a0h\u00a0','h')}</span>`;if(e.p)return`<li class="pend">${H}<span>${byId('a11').n} · prévu, pas encore en service</span></li>`;const c=st.m>=e.t+DUR?'done':st.m>=e.t?'now':'';return`<li class="${c}">${H}<span>${e.a.n} · ${e.x.w||e.a.f}${c==='now'?' · en cours':c==='done'?' · terminé':''}</span></li>`}).join('')};
 const render=()=>{const h=Math.floor(st.m/60),mm=st.m%60;$('clock').textContent=String(h).padStart(2,'0')+':'+String(mm).padStart(2,'0');$('t').value=st.m;$('t').setAttribute('aria-valuetext',JF[st.d]+' '+hm(h,mm));
  document.querySelectorAll('#days button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.d===st.d));
  document.querySelectorAll('#rooms .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===sel));
@@ -410,17 +430,18 @@ const render=()=>{const h=Math.floor(st.m/60),mm=st.m%60;$('clock').textContent=
  const ok=A.filter(a=>a.k==='ok').length;
  $('counts').innerHTML=`<span class="pill"><span class="dot"></span>${ok} en service</span><span class="pill"><span class="dot t"></span>${A.length-ok} en préparation</span><span class="pill"><span class="dot ${n?'w':'off'}"></span>${n} au travail à cette heure</span>`;
  light3d(st.m);card();log()};
-function choose(id,fromScene){sel=id;const a=byId(id);$('ann').textContent=a.n+', '+a.r+', pièce '+room(a.room).n+', '+(a.k==='ok'?'en service':'en préparation')+'. '+status(a,st.d,st.m).t;if(!fromScene&&G.walk){enterWalk(spotAgent(id));render()}else if(!fromScene&&cur!==a.room)goRoom(a.room);else render()}
+function choose(id,fromScene){sel=id;const a=byId(id);$('ann').textContent=a.n+', '+a.f+', '+a.r+', pièce '+room(a.room).n+', '+(a.k==='ok'?'en service':'en préparation')+'. '+status(a,st.d,st.m).t;if(!fromScene&&G.walk){enterWalk(spotAgent(id));render()}else if(!fromScene&&cur!==a.room)goRoom(a.room);else render()}
+const PMS=55;
 const stop=()=>{playing=false;clearInterval(timer);$('play').textContent='Lancer la journée'};
-$('play').addEventListener('click',()=>{if(playing){stop();return}live=false;playing=true;$('play').textContent='Pause';if(st.m>=1380)st.m=360;timer=setInterval(()=>{st.m+=1;if(st.m>1439){st.m=0;st.d=(st.d+1)%7}render()},120)});
-$('now').addEventListener('click',()=>{stop();st=start();render()});
-$('t').addEventListener('input',e=>{stop();live=false;st.m=+e.target.value;render()});
-$('days').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;stop();live=false;st.d=+b.dataset.d;render()});
-$('rooms').addEventListener('click',e=>{const c=e.target.closest('.chip');if(c){choose(c.dataset.id);return}const r=e.target.closest('.rh');if(r)goRoom(r.dataset.room)});
+$('play').addEventListener('click',()=>{if(playing){stop();return}live=false;playing=true;$('play').textContent='Pause';if(st.m>=1380||!started){st.m=360;started=true}let tl=performance.now();timer=setInterval(()=>{const tn=performance.now(),k=Math.max(1,Math.floor((tn-tl)/PMS));tl+=k*PMS;st.m+=k;if(st.m>1439){st.m=0;st.d=(st.d+1)%7}render()},Math.min(PMS,60))});
+$('now').addEventListener('click',()=>{stop();started=false;st=start();render()});
+$('t').addEventListener('input',e=>{stop();live=false;started=true;st.m=+e.target.value;render()});
+$('days').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;stop();live=false;started=true;st.d=+b.dataset.d;render()});
+$('rooms').addEventListener('click',e=>{const c=e.target.closest('.chip');if(c){choose(c.dataset.id);$('card').scrollIntoView({block:'nearest',behavior:'smooth'});return}const r=e.target.closest('.rh');if(r)goRoom(r.dataset.room)});
 $('ovw').addEventListener('click',overview);
 $('walk').addEventListener('click',()=>enterWalk(G.walkInit));
 $('exitw').addEventListener('click',exitWalk);
-$('nxt').addEventListener('click',()=>{stop();live=false;let best=null;for(let k=0;k<8&&!best;k++){const dd=(st.d+k)%7;A.forEach(a=>a.s.forEach(x=>{if(x.hourly)return;const t=x.h*60+x.m;if(x.d.includes(dd)&&(k>0||t>st.m)&&(!best||t<best.t))best={d:dd,t,a}}))}if(best){st={d:best.d,m:best.t+2};choose(best.a.id)}});
+$('nxt').addEventListener('click',()=>{stop();live=false;started=true;let best=null;for(let k=0;k<8&&!best;k++){const dd=(st.d+k)%7;A.forEach(a=>a.s.forEach(x=>{const t=x.h*60+x.m;if(x.d.includes(dd)&&(k>0||t>st.m)&&(!best||t<best.t))best={d:dd,t,a}}))}if(best){st={d:best.d,m:best.t+2};choose(best.a.id)}});
 try{init3d()}catch(e){const l=$('load');if(l)l.textContent='La vue 3D n\'a pas pu démarrer. Les pièces, la fiche et le journal restent disponibles.';console.error(e)}
 render();
 }

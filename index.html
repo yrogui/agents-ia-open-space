@@ -33,7 +33,9 @@
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
 .wrap{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,40px) max(16px,3vw)}
-header{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px;margin-bottom:16px}
+header{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 32px;margin-bottom:20px}.hd{flex:1 1 520px}.hd .counts{margin-top:14px}.hside{display:flex;align-items:flex-end}
+.cta{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:10px;background:#157a42;color:#fff;font-weight:700;text-decoration:none}.cta:hover{background:#11663a}.cta:focus-visible{outline:3px solid var(--ok);outline-offset:2px}
+@media(max-width:600px){.hd .sub{display:none}.pill{font-size:14px;padding:4px 10px}}
 h1{font-weight:800;font-size:clamp(30px,4vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
 .sub{color:var(--mute);margin:6px 0 0;max-width:62ch}
 .counts{display:flex;flex-wrap:wrap;gap:8px}
@@ -54,6 +56,7 @@ h1{font-weight:800;font-size:clamp(30px,4vw,44px);line-height:1.05;letter-spacin
 .lab{display:flex;flex-direction:column;align-items:center;gap:4px}
 .tag{display:inline-flex;align-items:center;gap:6px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:2px 9px 2px 7px;font-size:13px;font-weight:700;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.12)}
 .tag .tf{display:none}.lab.sel .tag .tf,.walking .lab:not(.mini) .tag .tf{display:inline}
+.lab.sel .tag .tf{margin-left:-3px}
 .lab.sel{z-index:3000!important}
 .lab.sel .tag{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .lab.sm .tag{font-size:12px;padding:1px 8px 1px 6px}.lab.sm .bub{display:none!important}
@@ -83,7 +86,7 @@ h1{font-weight:800;font-size:clamp(30px,4vw,44px);line-height:1.05;letter-spacin
 .on .ov{display:flex}
 .load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:15px;text-align:center;padding:20px}
 .ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:12px 16px;border-top:1px solid var(--line)}
-.clock{font-weight:800;font-size:clamp(28px,4vw,36px);letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap;min-width:4.2em}
+.clock{font-weight:800;font-size:clamp(28px,4vw,36px);letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap;min-width:4.6em}
 .days{display:flex;flex-wrap:wrap;gap:4px}
 button.b{appearance:none;font:inherit;font-size:15px;font-weight:500;min-height:44px;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
 button.b:hover{border-color:var(--mute)}
@@ -91,10 +94,11 @@ button.b:focus-visible,.chip:focus-visible,.rh:focus-visible{outline:3px solid v
 button.b[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .ov button.b{background:var(--panel);box-shadow:0 2px 8px rgba(0,0,0,.12)}
 .days button.b{min-width:44px;padding:6px 8px}
-input[type=range]{flex:1 1 200px;accent-color:var(--ok);height:44px}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+input[type=range]{flex:1 1 160px;accent-color:var(--ok);height:44px}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
 .side>.panel+.panel{margin-top:14px}
-.panel h4{margin:0 0 8px;font-size:17px;font-weight:800}
+.panel h2{margin:0 0 8px;font-size:17px;font-weight:800}
 .rooms{display:grid;gap:8px}
 .rg{display:grid;grid-template-columns:minmax(0,1fr);gap:6px 10px;align-items:center}
 .rh{appearance:none;font:inherit;font-size:14px;font-weight:700;color:var(--ink);background:none;border:0;padding:8px 0;min-height:36px;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
@@ -105,7 +109,7 @@ input[type=range]{flex:1 1 200px;accent-color:var(--ok);height:44px}
 .chip[aria-pressed=true]{border-color:currentColor;font-weight:800}
 .fh{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px}
 .fh .fn{font-weight:500;color:var(--mute)}
-.fh h3{margin:0;font-size:28px;font-weight:800;line-height:1.05;letter-spacing:-.02em}
+.fh h2{margin:0;font-size:28px;font-weight:800;line-height:1.05;letter-spacing:-.02em}
 .badge{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--okbg);color:var(--okt);white-space:nowrap}
 .badge.t{background:var(--todobg);color:var(--todot)}
 dl{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:6px 14px;margin:12px 0 0;font-size:15px}
@@ -116,7 +120,7 @@ dd{margin:0}
 .steps li.ok{color:var(--mute);text-decoration:line-through}
 .note{margin:12px 0 0;font-size:14px;padding:8px 10px;border-radius:8px;background:var(--bg)}
 .log{list-style:none;margin:0;padding:0}
-.log li{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:10px;padding:6px 0;border-top:1px solid var(--line);font-size:15px;align-items:baseline}
+.log li{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:10px;padding:6px 0;border-top:1px solid var(--line);font-size:15px;align-items:baseline}
 .log li:first-child{border-top:0}
 .log .h{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
 .log .done{color:var(--mute)}
@@ -127,23 +131,32 @@ dd{margin:0}
 @keyframes pulse{50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--ok) 0%,transparent)}}
 .maincol>.logp{margin-top:20px}
 @media(max-width:900px){.maincol{display:contents}.side{order:1}.maincol>.logp{order:2;margin-top:0}.grid{grid-template-columns:minmax(0,1fr)}.side{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}.side>.panel+.panel{margin-top:0}}
+.crewbar{display:none}
+.tocard{position:absolute;left:50%;bottom:40px;transform:translateX(-50%);z-index:6000;white-space:nowrap;font-size:14px!important;background:var(--panel)!important;box-shadow:0 2px 10px rgba(0,0,0,.2)}.tocard[hidden],.walking .tocard{display:none}
+.legend{position:absolute;left:12px;top:12px;z-index:950;display:flex;gap:6px;pointer-events:none}.legend>span{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;background:color-mix(in srgb,var(--panel) 88%,transparent);border:1px solid var(--line);border-radius:99px;padding:2px 9px}.walking .legend{display:none}
+.stage.no3d{height:auto;min-height:0;cursor:default}.stage.no3d .load{position:static;padding:28px 20px}.stage.no3d .hint,.stage.no3d .ov,.stage.no3d .legend{display:none}
+@media(max-width:600px){.crewbar{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.crewbar::-webkit-scrollbar{display:none}.crewbar .chip{flex:none}.sign{font-size:11px;padding:2px 7px}.legend{display:none}}
+.stage.narrow .sign:not(.cur){display:none!important}
 @media(max-width:600px){.stage{height:min(400px,58vh)}.bub{max-width:130px}.hint .lg{display:none}.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));width:100%}.days button.b{min-width:0;padding:6px 0}.ov button.b{min-height:40px;font-size:14px}}
 @media(prefers-reduced-motion:reduce){.dot.w{animation:none}}
 </style>
 </head>
 <body>
-<div class="wrap">
+<main class="wrap">
 <header>
-  <div>
+  <div class="hd">
     <h1>Une organisation d'agents IA, supervisée par un humain</h1>
-    <p class="intro">Démonstrateur conçu par <a href="https://expertiax.com" rel="noopener">expertiaX</a>, conseil en relation client et centres de contact. Chaque agent a un rôle précis, travaille à heure fixe, lit plutôt qu'il n'agit et propose plutôt qu'il ne décide : un humain valide, puis contrôle.</p>
-    <p class="sub">Données de démonstration · six pôles, douze agents. Tournez la maquette, ou cliquez « Se promener » pour visiter les pièces à hauteur d'homme. Cliquez sur un agent pour voir sa fiche.</p>
-    <p class="intro"><a href="https://expertiax.com/fr/contact" rel="noopener">Transposer ce modèle à votre centre de contact : prendre contact</a></p>
+    <p class="intro">Démonstrateur conçu par <a href="https://expertiax.com" rel="noopener">expertiaX</a>, conseil en relation client et centres de contact. Douze agents IA en six pôles : chacun a un rôle précis, lit plutôt qu'il n'agit et propose plutôt qu'il ne décide. Un humain valide, puis contrôle.</p>
+    <p class="sub">Données de démonstration. Cliquez sur un agent pour voir sa fiche, ou sur « Se promener » pour visiter les pièces.</p>
+    <div class="counts" id="counts"></div>
   </div>
-  <div class="counts" id="counts"></div>
+  <div class="hside">
+    <a class="cta" href="https://expertiax.com/fr/contact" rel="noopener">Transposer à votre centre de contact</a>
+  </div>
 </header>
 <div class="grid">
   <div class="maincol">
+  <div class="crewbar" id="crewbar" role="group" aria-label="Agents"></div>
   <section class="room" aria-label="Espace de travail en 3D">
     <div class="stage" id="stage" tabindex="-1">
       <div class="load" id="load">Chargement de l'espace en 3D…</div>
@@ -152,27 +165,26 @@ dd{margin:0}
       <div class="ov"><button class="b" id="walk">Se promener</button><button class="b" id="ovw">Vue d'ensemble</button><button class="b" id="exitw">Quitter la promenade</button></div>
       <div class="hud" id="hud" aria-live="polite"></div>
       <div class="joy" id="joy" aria-hidden="true"><i id="knob"></i></div>
+      <button class="b tocard" id="tocard" hidden></button><div class="legend" aria-hidden="true"><span><span class="dot"></span>En service</span><span><span class="dot t"></span>En préparation</span></div>
       <span class="hint">Glisser pour tourner<span class="lg"> · Ctrl + molette pour zoomer</span> · « Se promener » pour entrer</span>
     </div>
     <div class="ctrl">
       <div class="clock" id="clock">--:--</div>
       <div class="days" id="days" role="group" aria-label="Jour simulé"></div>
       <input type="range" id="t" min="0" max="1439" step="1" aria-label="Heure simulée">
-      <button class="b" id="play">Lancer la journée</button>
-      <button class="b" id="nxt">Prochain passage</button>
-      <button class="b" id="now">Revenir au début</button>
+      <div class="acts"><button class="b" id="play" title="Rejouer la journée de 6 h à minuit"><span aria-hidden="true">▶︎</span> Lancer</button><button class="b" id="nxt" title="Aller au prochain passage d'un agent">Suivant <span aria-hidden="true">›</span></button><button class="b" id="now" title="Revenir au lundi 10 h 05"><span aria-hidden="true">↺</span> Début</button></div>
     </div>
   </section>
-  <div class="panel logp"><h4 id="logT">Journal du jour</h4><ul class="log" id="log"></ul></div>
+  <div class="panel logp"><h2 id="logT">Journal du jour</h2><ul class="log" id="log"></ul></div>
   </div>
   <aside class="side">
     <div class="panel" id="card"></div>
-    <div class="panel"><h4>Les pièces</h4><div class="rooms" id="rooms"></div></div>
+    <div class="panel"><h2>Les pièces</h2><div class="rooms" id="rooms"></div></div>
   </aside>
 </div>
 <div id="ann" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
 <p class="foot">Démonstration : journée type fictive, horaires et durées indicatifs. Vert : en service. Ambre : en préparation. La ligne « Usage CX » de chaque fiche indique l'usage équivalent dans un centre de contact. © expertiaX, tous droits réservés · 3D : three.js (licence MIT).</p>
-</div>
+</main>
 <script src="vendor/three.min.js"></script>
 <script src="vendor/OrbitControls.js"></script>
 <script src="vendor/RoomEnvironment.js"></script>
@@ -213,7 +225,8 @@ const working=(a,d,m)=>a.s.find(x=>x.d.includes(d)&&m>=x.h*60+x.m&&m<x.h*60+x.m+
 const next=(a,d,m)=>{for(let k=0;k<8;k++){const dd=(d+k)%7;const c=a.s.filter(x=>x.d.includes(dd)).map(x=>x.h*60+x.m).sort((p,q)=>p-q).find(t=>k>0||t>m);if(c!==undefined)return(k===0?'aujourd\'hui':k===1?'demain':k===7?JF[dd]+' prochain':J[dd])+' à '+hm(Math.floor(c/60),c%60)}return null};
 const status=(a,d,m)=>{const w=working(a,d,m);if(w)return{w:true,t:(w.w||'Tâche planifiée')+' en cours'};if(a.k==='todo')return{w:false,t:a.stat};const nx=next(a,d,m);return{w:false,t:'Au repos'+(nx?' · prochain passage '+nx:'')}};
 
-$('days').innerHTML=JL.map((j,i)=>`<button class="b" data-d="${i}" aria-pressed="false" aria-label="${JF[i]}">${j}</button>`).join('');
+$('days').innerHTML=JL.map((j,i)=>`<button class="b" data-d="${i}" aria-pressed="false" title="${JF[i]}">${j}</button>`).join('');
+$('crewbar').innerHTML=A.map(a=>`<button class="chip ${a.k}" data-id="${a.id}" aria-pressed="false"><span class="dot ${a.k==='ok'?'':'t'}"></span>${a.n}</button>`).join('');
 $('rooms').innerHTML=ROOMS.map(r=>`<div class="rg"><button class="rh" data-room="${r.id}" aria-pressed="false">${r.n}</button><div class="crew">${A.filter(a=>a.room===r.id).map(a=>`<button class="chip ${a.k}" data-id="${a.id}" aria-pressed="false"><span class="dot ${a.k==='ok'?'':'t'}"></span>${a.n} · ${a.f}</button>`).join('')}</div></div>`).join('');
 $('labs').innerHTML=ROOMS.map(r=>`<div class="sign" id="s-${r.id}" style="background:${r.ac}">${r.n}</div>`).join('')+A.map(a=>`<div class="lab ${a.k}" id="l-${a.id}"><span class="bub" data-full="${a.task}">Au travail</span><span class="tag"><span class="dot ${a.k==='ok'?'':'t'}"></span>${a.n}<span class="tf">· ${a.f}</span></span></div>`).join('');
 
@@ -221,7 +234,7 @@ $('labs').innerHTML=ROOMS.map(r=>`<div class="sign" id="s-${r.id}" style="backgr
 const G={ok:false,agents:{},leds:[],bulbs:[],dirty:true};
 const stage=$('stage');
 const OV={t:[0,0,0],dir:[6.5,23.5,27]};
-const init3d=()=>{
+const init3d=()=>{{const cv=document.createElement('canvas');let gl=null;try{gl=cv.getContext('webgl2')||cv.getContext('webgl')}catch(e){}if(gl){const x=gl.getExtension('WEBGL_lose_context');x&&x.loseContext()}if(!gl){$('load').textContent='La 3D ne s\'affiche pas sur cet appareil ; les pièces, les fiches et le journal restent consultables.';return}}
  if(!window.THREE||!THREE.OrbitControls){$('load').textContent='La vue 3D n\'a pas pu se charger. Les pièces, la fiche et le journal restent disponibles.';return}
  THREE.ColorManagement&&(THREE.ColorManagement.legacyMode=false);
  let R;try{R=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){$('load').textContent='La 3D ne s\'affiche pas sur cet appareil ; les pôles, les fiches et le journal restent consultables.';return}
@@ -363,9 +376,9 @@ const init3d=()=>{
  joy.addEventListener('pointermove',e=>{if(e.pointerId===jid)jmove(e)});
  const jend=e=>{if(e.pointerId!==jid)return;jid=null;G.JV.x=G.JV.y=0;knob.style.transform=''};joy.addEventListener('pointerup',jend);joy.addEventListener('pointercancel',jend);joy.addEventListener('lostpointercapture',jend);
  R.domElement.addEventListener('pointerdown',e=>{down=e.isPrimary?[e.clientX,e.clientY]:null});
- R.domElement.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return;const h=hit(e);if(h.id){choose(h.id,true);$('card').scrollIntoView({block:'nearest',behavior:'smooth'})}else if(h.room&&!G.walk)goRoom(h.room)});
- const resize=()=>{const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.fov=w<600?40:34;C.updateProjectionMatrix();G.W.aspect=w/h;G.W.updateProjectionMatrix();G.dirty=true;if(!cur&&!G.fly&&!G.moved)C.position.set(...G.ovPos())};
- const ro=new ResizeObserver(resize);ro.observe(stage);resize();
+ R.domElement.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return;const h=hit(e);if(h.id){choose(h.id,true);$('card').scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}else if(h.room&&!G.walk)goRoom(h.room)});
+ const resize=()=>{const w=stage.clientWidth,h=stage.clientHeight;stage.classList.toggle('narrow',w<480);R.setSize(w,h,false);C.aspect=w/h;C.fov=w<600?40:34;C.updateProjectionMatrix();G.W.aspect=w/h;G.W.updateProjectionMatrix();G.dirty=true;if(!cur&&!G.fly&&!G.moved)C.position.set(...G.ovPos())};
+ const ro=new ResizeObserver(resize);ro.observe(stage);resize();if(window.IntersectionObserver)new IntersectionObserver(es=>{G.off=!es[0].isIntersecting;G.dirty=true}).observe(stage);
  const tmp=new THREE.Vector3(),clk=new THREE.Clock(),signP={};let fr=0;R.shadowMap.needsUpdate=true;
  ROOMS.forEach(r=>{signP[r.id]=new THREE.Vector3((r.x0+r.x1)/2,r.z1<0?H+.15:1.85,r.z1<0?r.z0+.2:r.z0)});
  const place=(el,vec,w,h)=>{tmp.copy(vec).project(G.walk?G.W:C);if(tmp.z>1){el.style.display='none';return null}el.style.display='';el._x=(tmp.x*.5+.5)*w;el._y=(-tmp.y*.5+.5)*h;el.style.transform=`translate(${el._x}px,${el._y}px) translate(-50%,-100%)`;return tmp.z};
@@ -375,7 +388,7 @@ const init3d=()=>{
   const now=performance.now(),dt=Math.min(.05,(now-(G.last||now))/1000);G.last=now;
   if(G.walk)walkStep(dt);
   const moved=G.walk?false:O.update(),anyW=Object.values(G.agents).some(q=>q.work);
-  if(!G.walk&&!moved&&!anyW&&!G.dirty&&!G.fly&&fr%2)return;
+  if(G.off&&!G.walk)return;if(!G.walk&&!moved&&!G.dirty&&!G.fly&&fr%(anyW?2:30))return;
   if(G.dirty||anyW&&fr%20===0)R.shadowMap.needsUpdate=true;G.dirty=false;
   const w=stage.clientWidth,h=stage.clientHeight,far=!G.walk&&C.position.distanceTo(O.target)>(w<1000?26:70),chk=G.walk&&(fr%6===0||G.rechk);
   for(const id in G.agents){const q=G.agents[id],on=q.work;
@@ -401,11 +414,11 @@ const init3d=()=>{
   if(nm!==G.where){G.where=nm;$('hud').innerHTML=r?`<b>${r.n}</b>${A.filter(a=>a.room===r.id).map(a=>a.n).join(', ')}`:'<b>Couloir</b>'+(matchMedia('(pointer:coarse)').matches?'Joystick pour avancer, glisser pour regarder.':'ZQSD ou flèches pour avancer, glisser pour regarder, Échap pour sortir.')}};
  loop();
 };
-const flyTo=(p,q)=>{if(!G.ok)return;G.fly={t0:performance.now(),p0:G.C.position.clone(),p1:new THREE.Vector3(...p),q0:G.O.target.clone(),q1:new THREE.Vector3(...q)}};
+const flyTo=(p,q)=>{if(!G.ok)return;G.fly={t0:performance.now()-(matchMedia('(prefers-reduced-motion: reduce)').matches?900:0),p0:G.C.position.clone(),p1:new THREE.Vector3(...p),q0:G.O.target.clone(),q1:new THREE.Vector3(...q)}};
 function goRoom(id){if(G.walk){cur=id;enterWalk(spotRoom(id));render();return}cur=id;const r=room(id),cx=(r.x0+r.x1)/2,cz=(r.z0+r.z1)/2,nar=stage.clientWidth<600;flyTo([cx+3,nar?13:10.5,cz+(nar?14:11.5)],[cx,.6,cz]);render()}
 function enterWalk(at){if(!G.ok)return;if(!G.walk){G.walk=true;G.O.enabled=false;G.walkOnly.forEach(o=>o.visible=true);G.ovOnly.forEach(o=>o.visible=false);stage.classList.add('walking');if(matchMedia('(pointer:coarse)').matches)stage.classList.add('touch');G.where=null;G.dirty=true;$('tip').style.display='none'}
  if(at)Object.assign(G.P,at,{pitch:-.05});G.rechk=1;stage.focus({preventScroll:true})}
-function exitWalk(){if(!G.walk)return;G.walk=false;G.O.enabled=true;G.walkOnly.forEach(o=>o.visible=false);G.ovOnly.forEach(o=>o.visible=true);stage.classList.remove('walking');for(const k in G.K)G.K[k]=0;G.JV.x=G.JV.y=0;$('knob').style.transform='';G.dirty=true;render()}
+function exitWalk(){if(!G.walk)return;setTimeout(()=>$('walk').focus({preventScroll:true}),0);G.walk=false;G.O.enabled=true;G.walkOnly.forEach(o=>o.visible=false);G.ovOnly.forEach(o=>o.visible=true);stage.classList.remove('walking');for(const k in G.K)G.K[k]=0;G.JV.x=G.JV.y=0;$('knob').style.transform='';G.dirty=true;render()}
 const spotAgent=id=>{const p=G.agents[id].g.position;return{x:p.x,z:p.z+2,yaw:0}};
 const spotRoom=id=>{const r=room(id);return r.z1<0?{x:(r.x0+r.x1)/2,z:r.z1-1,yaw:0}:{x:(r.x0+r.x1)/2,z:r.z0+1,yaw:Math.PI}};
 const overview=()=>{cur=null;G.moved=false;if(G.ok)flyTo(G.ovPos(),OV.t);render()};
@@ -416,15 +429,15 @@ const light3d=m=>{if(!G.ok)return;const h=m/60;let sky,hi,si,sc,bulb;
  G.handH.rotation.z=-((m/60)%12)/12*Math.PI*2;G.handM.rotation.z=-(m%60)/60*Math.PI*2};
 
 /* ---------- panneaux ---------- */
-const card=()=>{const a=byId(sel),s=status(a,st.d,st.m);$('card').innerHTML=`<div class="fh"><h3>${a.n} <span class="fn">· ${a.f}</span></h3><span class="badge ${a.k==='ok'?'':'t'}"><span class="dot ${a.k==='ok'?(s.w?'w':''):'t'}"></span>${a.k==='ok'?'En service':'En préparation'}</span></div>
+const card=()=>{const a=byId(sel),s=status(a,st.d,st.m);$('card').innerHTML=`<div class="fh"><h2>${a.n} <span class="fn">· ${a.f}</span></h2><span class="badge ${a.k==='ok'?'':'t'}"><span class="dot ${a.k==='ok'?(s.w?'w':''):'t'}"></span>${a.k==='ok'?'En service':'En préparation'}</span></div>
 <dl><dt>Rôle</dt><dd>${a.r}</dd><dt>Pièce</dt><dd>${room(a.room).n}</dd><dt>Horaire</dt><dd>${sched(a)}</dd><dt>Accès</dt><dd>${a.env}</dd><dt>Usage CX</dt><dd>${a.cx}</dd><dt>Statut</dt><dd>${s.t}</dd></dl>
 ${a.steps?`<ol class="steps">${a.steps.map(([x,ok])=>`<li class="${ok?'ok':''}">${x}</li>`).join('')}</ol>`:''}${a.note?`<p class="note">${a.note}</p>`:''}`};
 const log=()=>{const ev=[];A.forEach(a=>a.s.forEach(x=>{if(x.d.includes(st.d)&&!x.hourly)ev.push({t:x.h*60+x.m,a,x})}));ev.sort((p,q)=>p.t-q.t);$('logT').textContent='Journal du '+JF[st.d];
  const q=byId('a10'),tw=working(q,st.d,st.m),th=tw&&tw.hourly,qd=st.d>0&&st.d<6;
- $('log').innerHTML=(qd?`<li class="${th?'now':''}"><span class="h">Chaque h</span><span>${q.n} · ${q.f}${th?' · en cours':''}</span></li><li class="pend"><span class="h">2 × / jour</span><span>${byId('a11').n} · ${byId('a11').f} · en préparation</span></li>`:'')+ev.map(e=>{const H=`<span class="h">${hm(Math.floor(e.t/60),e.t%60).replace('\u00a0h\u00a0','h')}</span>`;if(e.p)return`<li class="pend">${H}<span>${byId('a11').n} · prévu, pas encore en service</span></li>`;const c=st.m>=e.t+DUR?'done':st.m>=e.t?'now':'';return`<li class="${c}">${H}<span>${e.a.n} · ${e.x.w||e.a.f}${c==='now'?' · en cours':c==='done'?' · terminé':''}</span></li>`}).join('')};
-const render=()=>{const h=Math.floor(st.m/60),mm=st.m%60;$('clock').textContent=String(h).padStart(2,'0')+':'+String(mm).padStart(2,'0');$('t').value=st.m;$('t').setAttribute('aria-valuetext',JF[st.d]+' '+hm(h,mm));
+ $('log').innerHTML=(qd?`<li class="${th?'now':''}"><span class="h">Chaque heure</span><span>${q.n} · ${q.f}${th?' · en cours':''}</span></li><li class="pend"><span class="h">2 × / jour</span><span>${byId('a11').n} · ${byId('a11').f} · en préparation</span></li>`:'')+ev.map(e=>{const H=`<span class="h">${hm(Math.floor(e.t/60),e.t%60)}</span>`;if(e.p)return`<li class="pend">${H}<span>${byId('a11').n} · prévu, pas encore en service</span></li>`;const c=st.m>=e.t+DUR?'done':st.m>=e.t?'now':'';return`<li class="${c}">${H}<span>${e.a.n} · ${e.x.w||e.a.f}${c==='now'?' · en cours':c==='done'?' · terminé':''}</span></li>`}).join('')};
+const render=()=>{const h=Math.floor(st.m/60),mm=st.m%60;$('clock').textContent=hm(h,mm);$('t').value=st.m;$('t').setAttribute('aria-valuetext',JF[st.d]+' '+hm(h,mm));
  document.querySelectorAll('#days button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.d===st.d));
- document.querySelectorAll('#rooms .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===sel));
+ document.querySelectorAll('.chip[data-id]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===sel));
  document.querySelectorAll('#rooms .rh').forEach(b=>b.setAttribute('aria-pressed',b.dataset.room===cur));
  let n=0;A.forEach(a=>{const s=status(a,st.d,st.m),el=$('l-'+a.id);el.classList.toggle('work',s.w);el.classList.toggle('sel',a.id===sel);const bb=el.querySelector('.bub');bb.textContent=a.id===sel?bb.dataset.full:(working(a,st.d,st.m)?.w||'Au travail');if(G.agents[a.id])G.agents[a.id].work=s.w;if(s.w)n++});
  const ok=A.filter(a=>a.k==='ok').length;
@@ -432,17 +445,20 @@ const render=()=>{const h=Math.floor(st.m/60),mm=st.m%60;$('clock').textContent=
  light3d(st.m);card();log()};
 function choose(id,fromScene){sel=id;const a=byId(id);$('ann').textContent=a.n+', '+a.f+', '+a.r+', pièce '+room(a.room).n+', '+(a.k==='ok'?'en service':'en préparation')+'. '+status(a,st.d,st.m).t;if(!fromScene&&G.walk){enterWalk(spotAgent(id));render()}else if(!fromScene&&cur!==a.room)goRoom(a.room);else render()}
 const PMS=55;
-const stop=()=>{playing=false;clearInterval(timer);$('play').textContent='Lancer la journée'};
-$('play').addEventListener('click',()=>{if(playing){stop();return}live=false;playing=true;$('play').textContent='Pause';if(st.m>=1380||!started){st.m=360;started=true}let tl=performance.now();timer=setInterval(()=>{const tn=performance.now(),k=Math.max(1,Math.floor((tn-tl)/PMS));tl+=k*PMS;st.m+=k;if(st.m>1439){st.m=0;st.d=(st.d+1)%7}render()},Math.min(PMS,60))});
+const stop=()=>{playing=false;clearInterval(timer);$('play').innerHTML='<span aria-hidden="true">▶︎</span> Lancer'};
+$('play').addEventListener('click',()=>{if(playing){stop();return}live=false;playing=true;$('play').innerHTML='<span aria-hidden="true">❚❚</span> Pause';if(st.m>=1380||!started){st.m=360;started=true}let tl=performance.now();timer=setInterval(()=>{const tn=performance.now(),k=Math.max(1,Math.floor((tn-tl)/PMS));tl+=k*PMS;st.m+=k;if(st.m>1439){st.m=0;st.d=(st.d+1)%7}render()},Math.min(PMS,60))});
 $('now').addEventListener('click',()=>{stop();started=false;st=start();render()});
 $('t').addEventListener('input',e=>{stop();live=false;started=true;st.m=+e.target.value;render()});
 $('days').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;stop();live=false;started=true;st.d=+b.dataset.d;render()});
-$('rooms').addEventListener('click',e=>{const c=e.target.closest('.chip');if(c){choose(c.dataset.id);$('card').scrollIntoView({block:'nearest',behavior:'smooth'});return}const r=e.target.closest('.rh');if(r)goRoom(r.dataset.room)});
+$('crewbar').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;choose(c.dataset.id);const tc=$('tocard');tc.textContent='Voir la fiche de '+byId(c.dataset.id).n+' ↓';tc.hidden=false});
+$('tocard').addEventListener('click',()=>{$('tocard').hidden=true;$('card').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+$('rooms').addEventListener('click',e=>{const c=e.target.closest('.chip');if(c){choose(c.dataset.id);$('card').scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return}const r=e.target.closest('.rh');if(r)goRoom(r.dataset.room)});
 $('ovw').addEventListener('click',overview);
 $('walk').addEventListener('click',()=>enterWalk(G.walkInit));
 $('exitw').addEventListener('click',exitWalk);
 $('nxt').addEventListener('click',()=>{stop();live=false;started=true;let best=null;for(let k=0;k<8&&!best;k++){const dd=(st.d+k)%7;A.forEach(a=>a.s.forEach(x=>{const t=x.h*60+x.m;if(x.d.includes(dd)&&(k>0||t>st.m)&&(!best||t<best.t))best={d:dd,t,a}}))}if(best){st={d:best.d,m:best.t+2};choose(best.a.id)}});
-try{init3d()}catch(e){const l=$('load');if(l)l.textContent='La vue 3D n\'a pas pu démarrer. Les pièces, la fiche et le journal restent disponibles.';console.error(e)}
+try{init3d()}catch(e){G.ok=false;const l=$('load');if(l)l.textContent='La vue 3D n\'a pas pu démarrer. Les pièces, la fiche et le journal restent disponibles.';console.error(e)}
+if(!G.ok)stage.classList.add('no3d');
 render();
 }
 </script>
